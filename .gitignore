@@ -1,0 +1,11 @@
+# macOS
+.DS_Store
+
+# Compiled binaries (build from the .c sources)
+Project 1/reverse
+Project 2/my-cat
+Project 2/my-grep
+Project 2/my-zip
+Project 2/my-unzip
+Project 3/wish
+*.o
