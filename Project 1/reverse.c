@@ -27,12 +27,6 @@ int main(int argc, char *argv[]) {
         fclose(inputFile);
         exit(1);
     }
-char* buffer = NULL; // simulate failure
-if (buffer == NULL) {
-    fprintf(stderr, "malloc failed\n");
-    exit(1);
-}
-
     char **lines = malloc(INITIAL_CAPACITY * sizeof(char *));
     if (!lines) {
         fprintf(stderr, "malloc failed\n");

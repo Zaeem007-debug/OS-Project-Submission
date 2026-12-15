@@ -59,7 +59,6 @@ Project 3/   wish.c, out.txt (sample redirect output), screenshots/
 
 ## Known limitations
 
-- `Project 1/reverse.c` still contains a few lines that simulate a `malloc` failure (used to produce one of the test screenshots). As committed, the program always prints `malloc failed` and exits; removing the `char* buffer = NULL; ...` block makes it work normally.
 - `wish` runs `&`-separated commands sequentially, uses fixed-size buffers (1024-character lines, up to 100 arguments) and does not free path entries when the path is reset.
 - `my-grep` and `my-cat` stop at the first file that cannot be opened.
 - These are course exercises, not production tools; there are no automated tests beyond the manual runs shown in the screenshots.
