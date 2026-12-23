@@ -1,5 +1,7 @@
 # Operating Systems Course Projects (C)
 
+[![CI](https://github.com/Zaeem007-debug/OS-Project-Submission/actions/workflows/ci.yml/badge.svg)](https://github.com/Zaeem007-debug/OS-Project-Submission/actions/workflows/ci.yml)
+
 Three small Unix systems-programming projects in C, written for an operating systems course at LUT University in 2025: a line reverser, simplified versions of `cat`, `grep`, `zip` and `unzip`, and a minimal shell called `wish`.
 
 The assignments follow the style of the classic OSTEP (Operating Systems: Three Easy Pieces) projects. Each folder has screenshots of the test runs submitted with the course work.
@@ -33,14 +35,23 @@ A minimal command-line shell.
 
 ## Building and running
 
-Requires a C compiler (gcc or clang) on Linux or macOS.
+Requires a C compiler (gcc or clang) and `make` on Linux or macOS.
 
 ```bash
-cd "Project 1" && gcc -Wall -o reverse reverse.c && ./reverse input.txt output.txt
-cd "Project 2" && gcc -Wall -o my-zip my-zip.c && gcc -Wall -o my-unzip my-unzip.c
-./my-zip file.txt > file.z && ./my-unzip file.z
-cd "Project 3" && gcc -Wall -o wish wish.c && ./wish
+make            # builds all six programs into bin/ with -Wall -Wextra
+make test       # runs the smoke tests in tests/run.sh
+make clean
 ```
+
+Examples:
+
+```bash
+bin/reverse "Project 1/input.txt" out.txt
+bin/my-zip file.txt > file.z && bin/my-unzip file.z
+bin/wish                # interactive shell; type exit to quit
+```
+
+GitHub Actions builds everything with both gcc and clang, treating warnings as errors, and runs the smoke tests on every push and pull request.
 
 ## Project structure
 
@@ -48,6 +59,8 @@ cd "Project 3" && gcc -Wall -o wish wish.c && ./wish
 Project 1/   reverse.c, sample input.txt/output.txt, screenshots/
 Project 2/   my-cat.c, my-grep.c, my-zip.c, my-unzip.c, output.zip (sample my-zip output), screeenshots/
 Project 3/   wish.c, out.txt (sample redirect output), screenshots/
+tests/       run.sh: smoke tests for every program (11 checks)
+Makefile     builds into bin/
 ```
 
 ## What I learned
@@ -61,7 +74,7 @@ Project 3/   wish.c, out.txt (sample redirect output), screenshots/
 
 - `wish` runs `&`-separated commands sequentially, uses fixed-size buffers (1024-character lines, up to 100 arguments) and does not free path entries when the path is reset.
 - `my-grep` and `my-cat` stop at the first file that cannot be opened.
-- These are course exercises, not production tools; there are no automated tests beyond the manual runs shown in the screenshots.
+- These are course exercises, not production tools. The smoke tests cover the main behaviour of each program, not every edge case in the assignment specifications.
 
 ## License
 

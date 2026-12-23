@@ -11,7 +11,9 @@ char *paths[100];
 int path_count = 0;
 
 void print_error() {
-    write(STDERR_FILENO, error_message, strlen(error_message));
+    if (write(STDERR_FILENO, error_message, strlen(error_message)) < 0) {
+        /* nothing more we can report if stderr itself fails */
+    }
 }
 
 char **split_line(char *line, const char *delim) {
